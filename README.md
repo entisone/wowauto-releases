@@ -95,47 +95,6 @@ WowAuto builds into several focused apps from the same codebase:
 
 ---
 
-## Building from source
-
-```bash
-# Configure (adjust the Qt path to your install)
-cmake -S . -B build -G Ninja -DCMAKE_PREFIX_PATH="C:/Qt/6.8.3/mingw_64"
-
-# Build the full app
-cmake --build build --target WowAutoDevNew
-```
-
-Pick a focused edition with its option, for example:
-
-```bash
-cmake -S . -B build-pk -G Ninja -DWOWAUTO_PK=ON   -DCMAKE_PREFIX_PATH="C:/Qt/6.8.3/mingw_64"
-cmake -S . -B build-mine -G Ninja -DWOWAUTO_MINING=ON -DCMAKE_PREFIX_PATH="C:/Qt/6.8.3/mingw_64"
-```
-
-The app version lives in `CMakeLists.txt` (`WOWAUTO_VERSION`).
-
----
-
-## Project structure
-
-```
-reconstructed/
-├── CMakeLists.txt          Build scaffold (Qt 6)
-├── src/
-│   ├── main.cpp            Entry point
-│   ├── MainWindow.*        The window, slots and members
-│   ├── GameClient.*        Process / memory / game-state engine
-│   ├── AutomationWorker.*  The per-client farming state machine
-│   ├── mainwindow_*.cpp    One file per page (accounts, farm, shops, pk, team, …)
-│   ├── Inventory / Junk / ShopData / TtdData …   Game data & helpers
-│   └── fonts/, icons/, release_notes.html        Bundled resources
-├── NOTES.md                Deep-dive analysis and offset maps
-├── WIRING.md               UI role-name ↔ objectName mapping
-└── RECONSTRUCTION_BRIEF.md The brief this source followed
-```
-
----
-
 ## A note on origins
 
 This source was **reconstructed from a Ghidra decompilation** of the owner's own
